@@ -1,0 +1,32 @@
+<template>
+
+    <lightning-card title="Contact Info">
+
+        <template if:true={contact}>
+
+            <div class="slds-p-around_medium">
+
+                <p>Name : {contact.Name}</p>
+                <p>Email : {contact.Email}</p>
+                <p>Phone : {contact.Phone}</p>
+                <p>Account : {accountName}</p>
+
+                <lightning-button-icon icon-name="utility:edit" onclick={openModal}>
+                </lightning-button-icon>
+
+            </div>
+
+        </template>
+
+        <template if:false={contact}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <template if:true={showModal}>
+            <c-account-lookup-modal region={region} onaccountselected={handleAccountSelected} onclose={closeModal}>
+            </c-account-lookup-modal>
+        </template>
+
+    </lightning-card>
+
+</template>
